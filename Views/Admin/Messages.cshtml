@@ -1,0 +1,49 @@
+@model IEnumerable<DjantaRoots.Models.ContactMessage>
+@{
+    ViewData["Title"] = "Messages";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+@if (TempData["Success"] is string success)
+{
+    <div class="alert alert-success">@success</div>
+}
+
+<div class="table-responsive admin-card">
+    <table class="table table-hover mb-0 align-middle">
+        <thead>
+            <tr>
+                <th>Statut</th>
+                <th>Nom</th>
+                <th>Email</th>
+                <th>Sujet</th>
+                <th>Date</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var m in Model)
+            {
+                <tr class="@(m.IsRead ? "" : "table-warning")">
+                    <td>@(m.IsRead ? "Lu" : "Nouveau")</td>
+                    <td>@m.Name</td>
+                    <td><a href="mailto:@m.Email">@m.Email</a></td>
+                    <td>@m.Subject</td>
+                    <td>@m.CreatedAt.ToLocalTime().ToString("g")</td>
+                    <td class="text-nowrap">
+                        <a asp-action="MessageDetails" asp-route-id="@m.Id" class="btn btn-sm btn-outline-secondary">Lire</a>
+                        <form asp-action="DeleteMessage" asp-route-id="@m.Id" method="post" class="d-inline">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="btn btn-sm btn-outline-danger" onclick="return confirm('Supprimer ce message ?')">Supprimer</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@if (!Model.Any())
+{
+    <p class="text-muted-soft text-center py-4">Aucun message pour le moment.</p>
+}

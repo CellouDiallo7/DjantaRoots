@@ -1,0 +1,84 @@
+﻿@inject DjantaRoots.Services.ISiteSettingsStore SiteSettingsStore
+@{
+    var siteSettings = SiteSettingsStore.Get();
+}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Djanta Roots</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header class="site-header">
+        <nav class="navbar navbar-expand-lg">
+            <div class="container">
+                <a class="navbar-brand d-flex align-items-center gap-2" asp-controller="Home" asp-action="Index">
+                    <img src="~/images/brand/logo.jpeg" alt="Djanta Roots" class="brand-logo" />
+                    <span class="brand-text">Djanta Roots</span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="mainNav">
+                    <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+                        <li class="nav-item"><a class="nav-link" asp-controller="Home" asp-action="Index">Accueil</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="Products" asp-action="Index">Produits</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="About" asp-action="Index">À propos</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="Contact" asp-action="Index">Contact</a></li>
+                        <li class="nav-item">
+                            <a class="btn btn-gold btn-sm ms-lg-2" href="https://wa.me/@siteSettings.WhatsApp" target="_blank" rel="noopener">Commander</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        @RenderBody()
+    </main>
+
+    <footer class="site-footer">
+        <div class="container py-5">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <img src="~/images/brand/logo.jpeg" alt="Djanta Roots" class="footer-logo mb-3" />
+                    <p class="text-muted-soft">Une marque inspirée par nos racines, la nature et l'amour des cheveux sains.</p>
+                </div>
+                <div class="col-md-4">
+                    <h6 class="footer-title">Navigation</h6>
+                    <ul class="footer-links list-unstyled">
+                        <li><a asp-controller="Home" asp-action="Index">Accueil</a></li>
+                        <li><a asp-controller="Products" asp-action="Index">Produits</a></li>
+                        <li><a asp-controller="About" asp-action="Index">À propos</a></li>
+                        <li><a asp-controller="Contact" asp-action="Index">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h6 class="footer-title">Contact</h6>
+                    <ul class="footer-links list-unstyled">
+                        <li><a href="tel:@siteSettings.Phone">@siteSettings.Phone</a></li>
+                        <li><a href="mailto:@siteSettings.Email">@siteSettings.Email</a></li>
+                        <li><a href="@siteSettings.InstagramUrl" target="_blank" rel="noopener">Instagram</a></li>
+                        <li><a href="@siteSettings.FacebookUrl" target="_blank" rel="noopener">Facebook</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom text-center pt-4 mt-4">
+                <small>&copy; @DateTime.Now.Year Djanta Roots Products — Made with love</small>
+            </div>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

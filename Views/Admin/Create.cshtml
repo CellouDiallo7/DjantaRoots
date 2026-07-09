@@ -1,0 +1,13 @@
+@model DjantaRoots.Models.ProductFormViewModel
+@{
+    ViewData["Title"] = "Ajouter un produit";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="admin-card p-4">
+    <partial name="_ProductForm" model="Model" />
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

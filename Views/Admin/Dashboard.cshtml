@@ -1,0 +1,117 @@
+@model DjantaRoots.Models.DashboardViewModel
+@{
+    ViewData["Title"] = "Tableau de bord";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+@if (TempData["Success"] is string success)
+{
+    <div class="alert alert-success">@success</div>
+}
+
+<div class="row g-4 mb-4">
+    <div class="col-sm-6 col-xl-3">
+        <div class="stat-card">
+            <div class="stat-label">Produits actifs</div>
+            <div class="stat-value">@Model.ActiveProducts <small>/ @Model.TotalProducts</small></div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="stat-card">
+            <div class="stat-label">En vedette</div>
+            <div class="stat-value">@Model.FeaturedProducts</div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="stat-card">
+            <div class="stat-label">Messages reçus</div>
+            <div class="stat-value">@Model.TotalMessages</div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="stat-card stat-card-accent">
+            <div class="stat-label">Non lus</div>
+            <div class="stat-value">@Model.UnreadMessages</div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-7">
+        <div class="admin-card p-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="mb-0">Produits récents</h5>
+                <a asp-action="Create" class="btn btn-sm btn-gold">+ Ajouter</a>
+            </div>
+            @if (!Model.RecentProducts.Any())
+            {
+                <p class="text-muted-soft mb-0">Aucun produit.</p>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table table-sm align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>Produit</th>
+                                <th>Catégorie</th>
+                                <th>Prix</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var p in Model.RecentProducts)
+                            {
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center gap-2">
+                                            <img src="@p.ImageUrl" alt="" class="admin-thumb" />
+                                            @p.Name
+                                        </div>
+                                    </td>
+                                    <td>@p.Category</td>
+                                    <td>@p.Price.ToString("C")</td>
+                                    <td><a asp-action="Edit" asp-route-id="@p.Id" class="btn btn-sm btn-outline-secondary">Modifier</a></td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+    </div>
+    <div class="col-lg-5">
+        <div class="admin-card p-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="mb-0">Messages récents</h5>
+                <a asp-action="Messages" class="btn btn-sm btn-outline-secondary">Tout voir</a>
+            </div>
+            @if (!Model.RecentMessages.Any())
+            {
+                <p class="text-muted-soft mb-0">Aucun message.</p>
+            }
+            else
+            {
+                <ul class="message-preview-list list-unstyled mb-0">
+                    @foreach (var m in Model.RecentMessages)
+                    {
+                        <li class="message-preview-item @(m.IsRead ? "" : "unread")">
+                            <a asp-action="MessageDetails" asp-route-id="@m.Id" class="message-preview-link">
+                                <strong>@m.Name</strong>
+                                <span>@m.Subject</span>
+                                <small>@m.CreatedAt.ToLocalTime().ToString("g")</small>
+                            </a>
+                        </li>
+                    }
+                </ul>
+            }
+        </div>
+        <div class="admin-card p-4 mt-4">
+            <h5 class="mb-3">Actions rapides</h5>
+            <div class="d-grid gap-2">
+                <a asp-action="Create" class="btn btn-gold">Ajouter un produit</a>
+                <a asp-action="Settings" class="btn btn-outline-secondary">Modifier les liens sociaux</a>
+            </div>
+        </div>
+    </div>
+</div>

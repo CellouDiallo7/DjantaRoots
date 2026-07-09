@@ -1,0 +1,14 @@
+@model DjantaRoots.Models.Product
+@{
+    ViewData["Title"] = "Supprimer le produit";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="admin-card p-4">
+    <p>Êtes-vous sûr de vouloir supprimer <strong>@Model.Name</strong> ?</p>
+    <form asp-action="Delete" method="post">
+        <input type="hidden" asp-for="Id" />
+        <button type="submit" class="btn btn-danger">Supprimer définitivement</button>
+        <a asp-action="Products" class="btn btn-outline-secondary ms-2">Annuler</a>
+    </form>
+</div>

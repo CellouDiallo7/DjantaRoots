@@ -1,0 +1,100 @@
+﻿@model IEnumerable<DjantaRoots.Models.Product>
+@{
+    ViewData["Title"] = "Accueil";
+    var heroProduct = Model.FirstOrDefault();
+}
+
+<section class="hero-section" id="hero">
+    <div class="hero-particles" aria-hidden="true"></div>
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="container hero-content">
+        <div class="row align-items-center min-vh-100 py-5">
+            <div class="col-lg-6 hero-text fade-up">
+                <span class="hero-badge">🌿 Soins capillaires naturels</span>
+                <h1 class="hero-title">Célébrez la beauté<br /><em>de vos cheveux</em></h1>
+                <p class="hero-subtitle">
+                    Djanta Roots — une marque inspirée par nos racines, la nature et l'amour des cheveux sains.
+                    Des produits qui nourrissent, fortifient et accompagnent la croissance de vos cheveux.
+                </p>
+                <div class="d-flex flex-wrap gap-3 mt-4">
+                    <a asp-controller="Products" asp-action="Index" class="btn btn-gold btn-lg">Découvrir les produits</a>
+                    <a asp-controller="Contact" asp-action="Index" class="btn btn-outline-gold btn-lg">Nous contacter</a>
+                </div>
+            </div>
+            <div class="col-lg-6 hero-visual fade-up delay-1">
+                <div class="hero-product-wrapper" id="heroProduct">
+                    <div class="hero-halo"></div>
+                    <div class="hero-pedestal"></div>
+                    @if (heroProduct is not null)
+                    {
+                        <img src="@heroProduct.ImageUrl" alt="@heroProduct.Name" class="hero-product-img" />
+                    }
+                    else
+                    {
+                        <img src="~/images/products/shampoo.jpeg" alt="Djanta Roots" class="hero-product-img" />
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section-padding">
+    <div class="container">
+        <div class="text-center mb-5 fade-up">
+            <span class="section-label">Notre gamme</span>
+            <h2 class="section-title">Collection Hibiscus</h2>
+            <p class="section-desc mx-auto">Infusée à l'hibiscus et au miel, formulée pour nourrir et fortifier.</p>
+        </div>
+        <div class="row g-4">
+            @foreach (var product in Model)
+            {
+                <div class="col-md-4 fade-up">
+                    <div class="product-card" data-tilt>
+                        <div class="product-card-img-wrap">
+                            <img src="@product.ImageUrl" alt="@product.Name" class="product-card-img" />
+                        </div>
+                        <div class="product-card-body">
+                            <span class="product-category">@product.Category</span>
+                            <h3 class="product-name">@product.Name</h3>
+                            <p class="product-desc">@product.Benefits</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="product-price">@product.Price.ToString("C")</span>
+                                <a asp-controller="Products" asp-action="Details" asp-route-id="@product.Id" class="btn btn-sm btn-gold">Voir</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+        <div class="text-center mt-5">
+            <a asp-controller="Products" asp-action="Index" class="btn btn-outline-gold">Voir tous les produits</a>
+        </div>
+    </div>
+</section>
+
+<section class="section-padding values-section">
+    <div class="container">
+        <div class="row g-4 text-center">
+            <div class="col-md-4 fade-up">
+                <div class="value-icon">🌱</div>
+                <h4>Soins naturels</h4>
+                <p class="text-muted-soft">Le retour aux soins botaniques, pensés avec soin pour vos cheveux.</p>
+            </div>
+            <div class="col-md-4 fade-up delay-1">
+                <div class="value-icon">👑</div>
+                <h4>Beauté authentique</h4>
+                <p class="text-muted-soft">Célébrer la beauté naturelle de nos cheveux, à la racine.</p>
+            </div>
+            <div class="col-md-4 fade-up delay-2">
+                <div class="value-icon">🌺</div>
+                <h4>Qualité premium</h4>
+                <p class="text-muted-soft">Chaque détail est pensé pour une expérience digne d'une marque haut de gamme.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script src="~/js/hero.js" asp-append-version="true"></script>
+}

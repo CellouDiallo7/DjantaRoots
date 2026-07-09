@@ -1,0 +1,30 @@
+# Build
+bin/
+obj/
+
+# Visual Studio
+.vs/
+.vscode/
+*.user
+*.suo
+
+# Logs
+*.log
+
+# SQLite temporaires
+*.db-shm
+*.db-wal
+
+# Windows
+Thumbs.db
+Desktop.ini
+
+# Rider
+.idea/
+
+# User Secrets / fichiers sensibles
+secrets.json
+
+# Publish
+publish/
+Publish/

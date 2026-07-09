@@ -1,0 +1,80 @@
+@model DjantaRoots.Models.ContactViewModel
+@{
+    ViewData["Title"] = "Contact";
+    var settings = (DjantaRoots.Models.SiteSettings)ViewBag.Settings!;
+}
+
+<section class="page-hero">
+    <div class="container text-center">
+        <span class="section-label">Restons en contact</span>
+        <h1 class="section-title">Contactez-nous</h1>
+        <p class="section-desc mx-auto">Une question ? Un conseil ? Nous sommes là pour vous.</p>
+    </div>
+</section>
+
+<section class="section-padding pt-0">
+    <div class="container">
+        @if (TempData["Success"] is string success)
+        {
+            <div class="alert alert-success fade-up">@success</div>
+        }
+        <div class="row g-5">
+            <div class="col-lg-5 fade-up">
+                <div class="contact-info-card">
+                    <h4>Coordonnées</h4>
+                    <ul class="contact-list list-unstyled">
+                        <li>
+                            <span class="contact-icon">📞</span>
+                            <a href="tel:@settings.Phone">@settings.Phone</a>
+                        </li>
+                        <li>
+                            <span class="contact-icon">✉️</span>
+                            <a href="mailto:@settings.Email">@settings.Email</a>
+                        </li>
+                        <li>
+                            <span class="contact-icon">💬</span>
+                            <a href="https://wa.me/@settings.WhatsApp" target="_blank" rel="noopener">WhatsApp</a>
+                        </li>
+                    </ul>
+                    <div class="mt-4">
+                        <a href="@settings.InstagramUrl" target="_blank" rel="noopener" class="social-link me-2">Instagram</a>
+                        <a href="@settings.FacebookUrl" target="_blank" rel="noopener" class="social-link me-2">Facebook</a>
+                        <a href="@settings.TikTokUrl" target="_blank" rel="noopener" class="social-link">TikTok</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-7 fade-up delay-1">
+                <div class="contact-form-card">
+                    <form asp-action="Index" method="post">
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                        <div class="mb-3">
+                            <label asp-for="Name" class="form-label"></label>
+                            <input asp-for="Name" class="form-control" />
+                            <span asp-validation-for="Name" class="text-danger"></span>
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="Email" class="form-label"></label>
+                            <input asp-for="Email" class="form-control" />
+                            <span asp-validation-for="Email" class="text-danger"></span>
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="Subject" class="form-label"></label>
+                            <input asp-for="Subject" class="form-control" />
+                            <span asp-validation-for="Subject" class="text-danger"></span>
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="Message" class="form-label"></label>
+                            <textarea asp-for="Message" class="form-control" rows="5"></textarea>
+                            <span asp-validation-for="Message" class="text-danger"></span>
+                        </div>
+                        <button type="submit" class="btn btn-gold">Envoyer le message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

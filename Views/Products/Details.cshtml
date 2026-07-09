@@ -1,0 +1,61 @@
+@model DjantaRoots.Models.Product
+@{
+    ViewData["Title"] = Model.Name;
+    var links = (DjantaRoots.Helpers.OrderLinkViewModel)ViewBag.OrderLinks!;
+}
+
+<section class="section-padding">
+    <div class="container">
+        <nav aria-label="breadcrumb" class="mb-4">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a asp-controller="Products" asp-action="Index">Produits</a></li>
+                <li class="breadcrumb-item active">@Model.Name</li>
+            </ol>
+        </nav>
+        <div class="row g-5 align-items-start">
+            <div class="col-lg-6">
+                <div class="product-detail-img-wrap" data-tilt>
+                    <img src="@Model.ImageUrl" alt="@Model.Name" class="product-detail-img" />
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <span class="product-category">@Model.Category</span>
+                <h1 class="product-detail-title">@Model.Name</h1>
+                <p class="product-detail-price">@Model.Price.ToString("C") <small class="text-muted-soft">/ @Model.Weight</small></p>
+                <p>@Model.Description</p>
+                <div class="benefits-box mb-4">
+                    <strong>Bénéfices</strong>
+                    <p class="mb-0 mt-1">@Model.Benefits</p>
+                </div>
+                @if (!string.IsNullOrWhiteSpace(Model.Ingredients))
+                {
+                    <div class="mb-4">
+                        <strong>Ingrédients clés</strong>
+                        <p class="text-muted-soft mb-0 mt-1">@Model.Ingredients</p>
+                    </div>
+                }
+                <div class="order-section">
+                    <h5 class="mb-3">Commander via</h5>
+                    <div class="d-flex flex-wrap gap-2">
+                        <a href="@links.WhatsAppUrl" target="_blank" rel="noopener" class="btn btn-gold">
+                            WhatsApp
+                        </a>
+                        <a href="@links.FacebookUrl" target="_blank" rel="noopener" class="btn btn-outline-gold">
+                            Facebook
+                        </a>
+                        <a href="@links.InstagramUrl" target="_blank" rel="noopener" class="btn btn-outline-gold">
+                            Instagram
+                        </a>
+                        <a href="@links.TikTokUrl" target="_blank" rel="noopener" class="btn btn-outline-gold">
+                            TikTok
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script src="~/js/products.js" asp-append-version="true"></script>
+}

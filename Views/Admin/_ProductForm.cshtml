@@ -1,0 +1,79 @@
+@model DjantaRoots.Models.ProductFormViewModel
+
+<form asp-action="@(Model.Id == 0 ? "Create" : "Edit")" method="post" enctype="multipart/form-data">
+    @if (Model.Id != 0)
+    {
+        <input type="hidden" asp-for="Id" />
+        <input type="hidden" asp-for="CreatedAt" />
+    }
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+    <div class="row g-3">
+        <div class="col-md-8">
+            <label asp-for="Name" class="form-label"></label>
+            <input asp-for="Name" class="form-control" />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+        <div class="col-md-4">
+            <label asp-for="Category" class="form-label"></label>
+            <select asp-for="Category" class="form-select">
+                <option value="">— Choisir —</option>
+                <option>Shampoing</option>
+                <option>Démêlant</option>
+                <option>Crème hydratante</option>
+                <option>Huile de croissance</option>
+                <option>Soins du cuir chevelu</option>
+            </select>
+            <span asp-validation-for="Category" class="text-danger"></span>
+        </div>
+        <div class="col-12">
+            <label asp-for="Description" class="form-label"></label>
+            <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+            <span asp-validation-for="Description" class="text-danger"></span>
+        </div>
+        <div class="col-md-6">
+            <label asp-for="Benefits" class="form-label"></label>
+            <input asp-for="Benefits" class="form-control" placeholder="Nettoie • Fortifie • Brille" />
+        </div>
+        <div class="col-md-6">
+            <label asp-for="Ingredients" class="form-label"></label>
+            <input asp-for="Ingredients" class="form-control" />
+        </div>
+        <div class="col-md-4">
+            <label asp-for="Weight" class="form-label"></label>
+            <input asp-for="Weight" class="form-control" placeholder="8 OZ / 226 G" />
+        </div>
+        <div class="col-md-4">
+            <label asp-for="Price" class="form-label"></label>
+            <input asp-for="Price" class="form-control" type="number" step="0.01" />
+        </div>
+        <div class="col-md-4">
+            <label asp-for="ImageUrl" class="form-label"></label>
+            <input asp-for="ImageUrl" class="form-control" placeholder="/images/products/shampoo.jpeg" />
+        </div>
+        <div class="col-12">
+            <label asp-for="ImageFile" class="form-label"></label>
+            <input asp-for="ImageFile" class="form-control" type="file" accept="image/*" />
+            <div class="form-text">Ou uploadez une photo (JPG, PNG, WebP). Prioritaire sur l'URL.</div>
+            @if (!string.IsNullOrEmpty(Model.ImageUrl))
+            {
+                <img src="@Model.ImageUrl" alt="Aperçu" class="admin-preview-img mt-2" />
+            }
+        </div>
+        <div class="col-md-6">
+            <div class="form-check form-switch">
+                <input asp-for="IsActive" class="form-check-input" />
+                <label asp-for="IsActive" class="form-check-label"></label>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="form-check form-switch">
+                <input asp-for="IsFeatured" class="form-check-input" />
+                <label asp-for="IsFeatured" class="form-check-label"></label>
+            </div>
+        </div>
+    </div>
+    <div class="mt-4">
+        <button type="submit" class="btn btn-gold">Enregistrer</button>
+        <a asp-action="Products" class="btn btn-outline-secondary ms-2">Annuler</a>
+    </div>
+</form>

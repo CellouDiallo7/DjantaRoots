@@ -1,0 +1,65 @@
+@{
+    Layout = null;
+    var action = ViewContext.RouteData.Values["action"]?.ToString() ?? "";
+}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Admin Djanta Roots</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" />
+</head>
+<body class="admin-body">
+@if (User.Identity?.IsAuthenticated == true)
+{
+    <div class="admin-shell">
+        <aside class="admin-sidebar">
+            <div class="admin-sidebar-brand">
+                <img src="~/images/brand/logo.jpeg" alt="DR" class="admin-sidebar-logo" />
+                <span>Djanta Roots</span>
+            </div>
+            <nav class="admin-nav-list">
+                <a class="admin-nav-link @(action == "Dashboard" ? "active" : "")" asp-action="Dashboard">
+                    <span>📊</span> Tableau de bord
+                </a>
+                <a class="admin-nav-link @(action == "Products" || action == "Create" || action == "Edit" || action == "Delete" ? "active" : "")" asp-action="Products">
+                    <span>🧴</span> Produits
+                </a>
+                <a class="admin-nav-link @(action == "Messages" || action == "MessageDetails" ? "active" : "")" asp-action="Messages">
+                    <span>✉️</span> Messages
+                </a>
+                <a class="admin-nav-link @(action == "Settings" ? "active" : "")" asp-action="Settings">
+                    <span>⚙️</span> Paramètres
+                </a>
+                <a class="admin-nav-link" href="/" target="_blank">
+                    <span>🌐</span> Voir le site
+                </a>
+            </nav>
+            <div class="admin-sidebar-footer">
+                <a asp-action="Logout" class="btn btn-sm btn-outline-light w-100">Déconnexion</a>
+            </div>
+        </aside>
+        <div class="admin-content">
+            <header class="admin-topbar">
+                <h1 class="admin-page-title">@ViewData["Title"]</h1>
+            </header>
+            <main class="admin-main-inner">
+                @RenderBody()
+            </main>
+        </div>
+    </div>
+}
+else
+{
+    <main class="admin-login-wrap">
+        @RenderBody()
+    </main>
+}
+<script src="~/lib/jquery/dist/jquery.min.js"></script>
+<script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
